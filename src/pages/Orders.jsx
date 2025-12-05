@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import api from "../utils/api";
 import "./Orders.css";
 
 function Orders() {
@@ -18,7 +18,7 @@ function Orders() {
 
     const fetchOrders = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/order/${userId}`);
+        const res = await api.get(`/api/order/${userId}`);
         setOrders(res.data || []);
       } catch (err) {
         console.error("Error fetching orders:", err);

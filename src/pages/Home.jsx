@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "../context/ToastContext";
+import api from "../utils/api";
 import "./Home.css";
 
 function Home() {
@@ -12,7 +12,7 @@ function Home() {
   const userId = localStorage.getItem("userId"); // get from login
 
   useEffect(() => {
-    axios.get("http://localhost:5000/api/shoes")
+    api.get("/api/shoes")
       .then(res => setShoes(res.data))
       .catch(err => console.log(err));
   }, []);
@@ -25,7 +25,7 @@ function Home() {
     }
 
     try {
-      const res = await axios.post("http://localhost:5000/api/cart/add", {
+      const res = await api.post("/api/cart/add", {
         userId,
         productId,
         quantity: 1,

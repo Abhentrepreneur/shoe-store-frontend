@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "../context/ToastContext";
+import api from "../utils/api";
 import "./Cart.css";
 
 
@@ -20,7 +20,7 @@ function Cart() {
 
     const fetchCart = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/cart/${userId}`);
+        const res = await api.get(`/api/cart/${userId}`);
         console.log("Cart data:", res.data); // Debug log
         
         // Handle both null response and empty items array
@@ -48,7 +48,7 @@ function Cart() {
 
   const removeItem = async (productId) => {
     try {
-      await axios.delete("http://localhost:5000/api/cart/remove", {
+      await api.delete("/api/cart/remove", {
         data: { userId, productId }
       });
 

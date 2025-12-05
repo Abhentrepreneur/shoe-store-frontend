@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "../context/ToastContext";
+import api from "../utils/api";
 import "./Checkout.css";
 
 function Checkout() {
@@ -37,7 +37,7 @@ function Checkout() {
       return;
     }
 
-    axios.get(`http://localhost:5000/api/cart/${userId}`)
+    api.get(`/api/cart/${userId}`)
       .then(res => setCart(res.data))
       .catch(err => console.log(err));
   }, [userId, navigate]);
@@ -140,7 +140,7 @@ function Checkout() {
     }
 
     try {
-      const response = await axios.post("http://localhost:5000/api/order/place", {
+      const response = await api.post("/api/order/place", {
         userId,
         shippingAddress: shippingInfo,
         paymentMethod,
