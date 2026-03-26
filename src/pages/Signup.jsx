@@ -89,7 +89,7 @@ function Signup() {
           name="name"
           value={form.name}
           onChange={handleChange}
-          placeholder="Full name"
+          placeholder="Phone number"
           className="signup-input"
           required
         />
